@@ -104,7 +104,7 @@ function CustomerDetails() {
   if (loading) {
     return (
       <div className="flex justify-center items-center h-64">
-        <div className="text-gray-500">Loading customer details...</div>
+        <div className="text-accent/70">Loading customer details...</div>
       </div>
     )
   }
@@ -116,65 +116,65 @@ function CustomerDetails() {
   return (
     <div className="px-4 py-6">
       <div className="mb-4">
-        <Link to="/" className="text-blue-600 hover:text-blue-800 text-sm">
+        <Link to="/" className="text-accent hover:text-accent-dark text-sm transition-all">
           ← Back to Dashboard
         </Link>
       </div>
 
-      <div className="bg-white shadow rounded-lg">
+      <div className="bg-primary border border-dark-200 rounded-lg">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
+        <div className="px-6 py-4 border-b border-dark-200 flex justify-between items-center">
           <div>
-            <h2 className="text-2xl font-bold text-gray-900">{customer.name}</h2>
-            <p className="text-sm text-gray-500 mt-1">Customer ID: {customer.id}</p>
+            <h2 className="text-2xl font-bold text-accent">{customer.name}</h2>
+            <p className="text-sm text-accent/60 mt-1">Customer ID: {customer.id}</p>
           </div>
           <button
             onClick={handleDelete}
-            className="px-4 py-2 border border-red-300 rounded-md text-sm font-medium text-red-700 bg-white hover:bg-red-50"
+            className="px-4 py-2 border border-red-600/50 rounded-md text-sm font-medium text-red-400 bg-primary hover:bg-red-950/30 transition-all"
           >
             Delete Customer
           </button>
         </div>
 
         {/* Customer Information */}
-        <div className="px-6 py-4 border-b border-gray-200">
-          <h3 className="text-lg font-medium text-gray-900 mb-4">Customer Information</h3>
+        <div className="px-6 py-4 border-b border-dark-200">
+          <h3 className="text-lg font-medium text-accent mb-4">Customer Information</h3>
           <dl className="grid grid-cols-1 gap-x-4 gap-y-4 sm:grid-cols-2">
             <div>
-              <dt className="text-sm font-medium text-gray-500">Email</dt>
-              <dd className="mt-1 text-sm text-gray-900">{customer.email}</dd>
+              <dt className="text-sm font-medium text-accent/60">Email</dt>
+              <dd className="mt-1 text-sm text-accent">{customer.email}</dd>
             </div>
             <div>
-              <dt className="text-sm font-medium text-gray-500">Phone</dt>
-              <dd className="mt-1 text-sm text-gray-900">{customer.phone || 'Not provided'}</dd>
+              <dt className="text-sm font-medium text-accent/60">Phone</dt>
+              <dd className="mt-1 text-sm text-accent">{customer.phone || 'Not provided'}</dd>
             </div>
             <div>
-              <dt className="text-sm font-medium text-gray-500">Business Name</dt>
-              <dd className="mt-1 text-sm text-gray-900">{customer.businessName || 'Not provided'}</dd>
+              <dt className="text-sm font-medium text-accent/60">Business Name</dt>
+              <dd className="mt-1 text-sm text-accent">{customer.businessName || 'Not provided'}</dd>
             </div>
             <div>
-              <dt className="text-sm font-medium text-gray-500">Business Type</dt>
-              <dd className="mt-1 text-sm text-gray-900 capitalize">{customer.businessType.replace('-', ' ')}</dd>
+              <dt className="text-sm font-medium text-accent/60">Business Type</dt>
+              <dd className="mt-1 text-sm text-accent capitalize">{customer.businessType.replace('-', ' ')}</dd>
             </div>
             <div>
-              <dt className="text-sm font-medium text-gray-500">Tax ID / EIN</dt>
-              <dd className="mt-1 text-sm text-gray-900">{customer.taxId || 'Not provided'}</dd>
+              <dt className="text-sm font-medium text-accent/60">Tax ID / EIN</dt>
+              <dd className="mt-1 text-sm text-accent">{customer.taxId || 'Not provided'}</dd>
             </div>
             <div>
-              <dt className="text-sm font-medium text-gray-500">Address</dt>
-              <dd className="mt-1 text-sm text-gray-900">{customer.address || 'Not provided'}</dd>
+              <dt className="text-sm font-medium text-accent/60">Address</dt>
+              <dd className="mt-1 text-sm text-accent">{customer.address || 'Not provided'}</dd>
             </div>
             <div className="sm:col-span-2">
-              <dt className="text-sm font-medium text-gray-500">Notes</dt>
-              <dd className="mt-1 text-sm text-gray-900">{customer.notes || 'No additional notes'}</dd>
+              <dt className="text-sm font-medium text-accent/60">Notes</dt>
+              <dd className="mt-1 text-sm text-accent">{customer.notes || 'No additional notes'}</dd>
             </div>
             <div>
-              <dt className="text-sm font-medium text-gray-500">Created At</dt>
-              <dd className="mt-1 text-sm text-gray-900">{formatDate(customer.createdAt)}</dd>
+              <dt className="text-sm font-medium text-accent/60">Created At</dt>
+              <dd className="mt-1 text-sm text-accent">{formatDate(customer.createdAt)}</dd>
             </div>
             <div>
-              <dt className="text-sm font-medium text-gray-500">Last Updated</dt>
-              <dd className="mt-1 text-sm text-gray-900">{formatDate(customer.updatedAt)}</dd>
+              <dt className="text-sm font-medium text-accent/60">Last Updated</dt>
+              <dd className="mt-1 text-sm text-accent">{formatDate(customer.updatedAt)}</dd>
             </div>
           </dl>
         </div>
@@ -182,7 +182,7 @@ function CustomerDetails() {
         {/* Documents */}
         <div className="px-6 py-4">
           <div className="flex justify-between items-center mb-4">
-            <h3 className="text-lg font-medium text-gray-900">Documents</h3>
+            <h3 className="text-lg font-medium text-accent">Documents</h3>
             <div>
               <input
                 type="file"
@@ -193,7 +193,7 @@ function CustomerDetails() {
               />
               <label
                 htmlFor="file-upload"
-                className={`cursor-pointer inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 ${uploading ? 'opacity-50 cursor-not-allowed' : ''}`}
+                className={`cursor-pointer inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-primary bg-accent hover:bg-accent-dark transition-all hover:scale-105 ${uploading ? 'opacity-50 cursor-not-allowed' : ''}`}
               >
                 {uploading ? 'Uploading...' : '+ Upload Documents'}
               </label>
@@ -201,39 +201,39 @@ function CustomerDetails() {
           </div>
 
           {customer.documents && customer.documents.length > 0 ? (
-            <div className="overflow-hidden border border-gray-200 rounded-lg">
-              <table className="min-w-full divide-y divide-gray-200">
-                <thead className="bg-gray-50">
+            <div className="overflow-hidden border border-dark-200 rounded-lg">
+              <table className="min-w-full divide-y divide-dark-200">
+                <thead className="bg-secondary">
                   <tr>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    <th className="px-6 py-3 text-left text-xs font-medium text-accent/70 uppercase tracking-wider">
                       File Name
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    <th className="px-6 py-3 text-left text-xs font-medium text-accent/70 uppercase tracking-wider">
                       Size
                     </th>
-                    <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    <th className="px-6 py-3 text-left text-xs font-medium text-accent/70 uppercase tracking-wider">
                       Uploaded
                     </th>
-                    <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
+                    <th className="px-6 py-3 text-right text-xs font-medium text-accent/70 uppercase tracking-wider">
                       Actions
                     </th>
                   </tr>
                 </thead>
-                <tbody className="bg-white divide-y divide-gray-200">
+                <tbody className="bg-primary divide-y divide-dark-200">
                   {customer.documents.map((doc) => (
-                    <tr key={doc.id}>
+                    <tr key={doc.id} className="hover:bg-dark-100 transition-all">
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="flex items-center">
-                          <svg className="h-5 w-5 text-gray-400 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                          <svg className="h-5 w-5 text-accent/60 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                           </svg>
-                          <span className="text-sm text-gray-900">{doc.originalName}</span>
+                          <span className="text-sm text-accent">{doc.originalName}</span>
                         </div>
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-accent/60">
                         {formatFileSize(doc.size)}
                       </td>
-                      <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      <td className="px-6 py-4 whitespace-nowrap text-sm text-accent/60">
                         {formatDate(doc.uploadedAt)}
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
@@ -241,7 +241,7 @@ function CustomerDetails() {
                           href={`/api/uploads/${doc.filename}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-blue-600 hover:text-blue-900"
+                          className="text-accent hover:text-accent-dark transition-all"
                         >
                           Download
                         </a>
@@ -252,14 +252,14 @@ function CustomerDetails() {
               </table>
             </div>
           ) : (
-            <div className="text-center py-8 border-2 border-dashed border-gray-300 rounded-lg">
-              <svg className="mx-auto h-12 w-12 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div className="text-center py-8 border-2 border-dashed border-dark-200 rounded-lg">
+              <svg className="mx-auto h-12 w-12 text-accent/40" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
               </svg>
-              <p className="mt-2 text-sm text-gray-500">No documents uploaded yet</p>
+              <p className="mt-2 text-sm text-accent/60">No documents uploaded yet</p>
               <label
                 htmlFor="file-upload"
-                className="mt-2 cursor-pointer text-sm text-blue-600 hover:text-blue-800"
+                className="mt-2 cursor-pointer text-sm text-accent hover:text-accent-dark transition-all"
               >
                 Upload your first document
               </label>
